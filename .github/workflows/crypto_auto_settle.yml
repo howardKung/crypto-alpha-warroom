@@ -1,0 +1,36 @@
+name: 24/7 Crypto Alpha Auto-Settlement (0-Quota)
+
+on:
+  schedule:
+    # 24/7 全年無休：每 6 小時自動結算（台灣時間 02:00 / 08:00 / 14:00 / 20:00）
+    - cron: '0 0,6,12,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crypto-settle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run 24/7 Crypto Mark-to-Market Settlement
+        run: python3 scripts/crypto_daily_settle.py
+
+      - name: Commit updated crypto portfolio & market snapshot
+        run: |
+          git config user.name "Crypto Alpha Paper Bot"
+          git config user.email "crypto-bot@project-lifeblood.local"
+          git add crypto_portfolio.json crypto_market.json daily-reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "🪙 Crypto 24/7 settlement $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M TWT')"
+            git pull --rebase -X ours origin main
+            git push origin main
+          fi

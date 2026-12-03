@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🪙 第三事業部：加密貨幣戰情部 · 百萬實盤模擬基金 (24/7 LIVE)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg2: #0d1424;
+      --card: rgba(17, 25, 43, 0.86);
+      --border: rgba(99, 102, 241, 0.22);
+      --border-hi: rgba(245, 158, 11, 0.45);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --cyan: #22d3ee;
+      --green: #10b981;
+      --red: #f43f5e;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at 15% 0%, #131c36 0%, var(--bg) 55%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Header */
+    .header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; padding: 18px 22px; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(17,25,43,0.95), rgba(30,27,75,0.75));
+      border: 1px solid var(--border-hi); border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+    .brand h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+    .brand .sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.82rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 999px; background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border); color: var(--text); font-weight: 600;
+    }
+    .chip.live { border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* Regime Banner */
+    .banner {
+      padding: 13px 18px; margin-bottom: 18px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 0.88rem;
+    }
+    .banner strong { color: #fcd34d; }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; backdrop-filter: blur(8px);
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-val { font-size: 1.7rem; font-weight: 800; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .warn { color: var(--gold); }
+
+    /* Section Title */
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      margin: 22px 0 10px; gap: 8px;
+    }
+    .sec-head h2 { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-head .hint { font-size: 0.78rem; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid rgba(148,163,184,0.1); white-space: nowrap; }
+    th { font-size: 0.75rem; color: var(--muted); font-weight: 700; background: rgba(15, 23, 42, 0.75); }
+    th:first-child, td:first-child, th.left, td.left { text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(99, 102, 241, 0.06); }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; border: 1px solid transparent;
+    }
+    .b-gold { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+    .b-cyan { background: rgba(34,211,238,0.14); color: #67e8f9; border-color: rgba(34,211,238,0.35); }
+    .b-green { background: rgba(16,185,129,0.15); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+    .b-red { background: rgba(244,63,94,0.15); color: #fda4af; border-color: rgba(244,63,94,0.4); }
+    .b-purple { background: rgba(168,85,247,0.16); color: #d8b4fe; border-color: rgba(168,85,247,0.4); }
+
+    /* Range Progress Bar */
+    .range-bar { width: 110px; height: 6px; background: rgba(148,163,184,0.2); border-radius: 99px; position: relative; display: inline-block; vertical-align: middle; margin: 0 6px; }
+    .range-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--red), var(--gold), var(--green)); }
+    .range-pin { position: absolute; top: -3px; width: 4px; height: 12px; background: #fff; border-radius: 2px; box-shadow: 0 0 6px #fff; }
+
+    .thesis-cell { max-width: 280px; white-space: normal; font-size: 0.78rem; color: #cbd5e1; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-top: 18px; }
+    .chart-box { width: 100%; height: 220px; }
+    .footer { margin-top: 28px; text-align: center; font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <h1>🪙 第三事業部：加密貨幣戰情部 · 百萬實盤模擬基金</h1>
+        <div class="sub">Antigravity 集團 · 初始本金 NT$1,000,000（純現貨零槓桿 · 0.1% 真實手續費 · 24/7 全天候自動結算）</div>
+      </div>
+      <div class="nav-links">
+        <span class="chip live"><span class="dot"></span><span id="twClock">載入台灣時間...</span></span>
+        <a class="chip" href="https://howardkung.github.io/project-lifeblood-rpg-office/" target="_blank">🏛️ 24/7 RPG 集團總部 ↗</a>
+        <a class="chip" href="https://howardkung.github.io/alpha-stock-warroom/" target="_blank">📈 股市二部百萬實盤網 ↗</a>
+      </div>
+    </div>
+
+    <div class="banner" id="regimeBanner">
+      <div><strong>🛡️ CRO 毒舌風控定調：</strong><span id="croVerdict">載入即時戰情中...</span></div>
+      <div style="font-size:0.8rem; color:var(--muted);">最後結算：<span id="lastUpdated">-</span></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">總淨值 (NAV · TWD)</div>
+        <div class="kpi-val" id="kpiNav">NT$1,000,000</div>
+        <div class="kpi-sub" id="kpiReturn">累計損益 --</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">🏆 超額報酬 Alpha vs BTC</div>
+        <div class="kpi-val" id="kpiAlpha">--%</div>
+        <div class="kpi-sub" id="kpiBtcBench">100萬全買 BTC 基準：--</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">😱 市場情緒 &amp; 鏈上活水</div>
+        <div class="kpi-val" id="kpiFng">--</div>
+        <div class="kpi-sub" id="kpiMacro">BTC.D --% ｜ 穩定幣 --</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">🛡️ 防爆現金水位 (USDT/TWD)</div>
+        <div class="kpi-val" id="kpiCash">--</div>
+        <div class="kpi-sub" id="kpiRatio">現金 --% ｜ 持倉 -- 檔 ｜ 條件單 -- 檔</div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>📊 當前現貨持倉明細（Spot Only · 強制硬停損）</h2>
+      <span class="hint">計入真實 Binance/OKX 即時幣價 × Yahoo USD/TWD 匯率（<span id="fxRate">--</span>）</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>幣種 / 板塊</th>
+            <th>數量</th>
+            <th>進場價(USD)</th>
+            <th>現價(USD)</th>
+            <th>24h%</th>
+            <th>市值(TWD)</th>
+            <th>未實現損益</th>
+            <th>停損 ⟷ 目標區間</th>
+            <th>R/R</th>
+            <th class="left">CRO 核准邏輯</th>
+          </tr>
+        </thead>
+        <tbody id="posBody"><tr><td colspan="10" style="text-align:center;color:var(--muted);">載入中...</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <h2>🎯 待觸發條件掛單（限價低接 / 右側突破）</h2>
+      <span class="hint">24/7 GitHub Actions 每 6 小時自動巡檢，觸價即扣 0.1% 手續費成交</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>幣種</th>
+            <th class="left">類型</th>
+            <th>觸發價(USD)</th>
+            <th>現價(USD)</th>
+            <th>距觸發%</th>
+            <th>預計投入(TWD)</th>
+            <th>停損價</th>
+            <th>目標價</th>
+            <th class="left">策略邏輯</th>
+          </tr>
+        </thead>
+        <tbody id="orderBody"><tr><td colspan="9" style="text-align:center;color:var(--muted);">載入中...</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="sec-head" style="margin-top:0;">
+          <h2>📈 淨值走勢對比（本基金 vs 100萬全買 BTC）</h2>
+          <span class="hint">紫線=本基金 ｜ 橘線=BTC基準</span>
+        </div>
+        <svg id="navChart" class="chart-box" viewBox="0 0 600 220"></svg>
+      </div>
+      <div class="card">
+        <div class="sec-head" style="margin-top:0;">
+          <h2>🧾 最新交易流水紀錄</h2>
+          <span class="hint">累計手續費：<span id="feesPaid">NT$0</span></span>
+        </div>
+        <div style="max-height:220px; overflow-y:auto;">
+          <table>
+            <thead><tr><th>日期</th><th class="left">動作</th><th>幣種</th><th>價格(USD)</th><th>金額(TWD)</th></tr></thead>
+            <tbody id="tradeBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>📡 加密三部 13 檔核心觀察池即時雷達（0-額度自動更新）</h2>
+      <span class="hint">來源：Binance Vision + OKX 永續合約（Funding Rate &amp; OI）+ Alternative.me + DeFiLlama</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>幣種 / 板塊</th>
+            <th>現價(USD)</th>
+            <th>24h%</th>
+            <th>7d%</th>
+            <th>30d%</th>
+            <th>RS vs BTC</th>
+            <th>RSI(14)</th>
+            <th>MA20</th>
+            <th>MA200</th>
+            <th>OKX 資費%</th>
+            <th class="left">均線趨勢</th>
+          </tr>
+        </thead>
+        <tbody id="marketBody"></tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      Antigravity 集團 · 第三事業部（Crypto Alpha Division）· $0 零付費公開數據引擎 · 僅供百萬模擬盤紀律驗證，非真實投資建議
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const s = new Intl.DateTimeFormat("zh-TW", {
+        timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      }).format(now);
+      document.getElementById("twClock").textContent = `台灣時間 ${s}`;
+    }
+    setInterval(updateClock, 1000); updateClock();
+
+    const fmtTwd = n => "NT$" + Math.round(n).toLocaleString("en-US");
+    const fmtUsd = n => {
+      if (n === null || n === undefined) return "-";
+      const v = Number(n);
+      if (v >= 100) return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (v >= 1) return "$" + v.toFixed(3);
+      return "$" + v.toFixed(4);
+    };
+    const fmtPct = n => {
+      if (n === null || n === undefined) return "-";
+      const v = Number(n);
+      return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+    };
+    const cls = n => (Number(n) > 0 ? "pos" : Number(n) < 0 ? "neg" : "");
+
+    async function fetchJsonFallback(name) {
+      const ts = Date.now();
+      const urls = [
+        `./${name}?t=${ts}`,
+        `https://raw.githubusercontent.com/howardKung/crypto-alpha-warroom/main/${name}?t=${ts}`
+      ];
+      for (const u of urls) {
+        try {
+          const r = await fetch(u);
+          if (r.ok) return await r.json();
+        } catch (e) {}
+      }
+      throw new Error("Failed to load " + name);
+    }
+
+    function renderChart(hist) {
+      const svg = document.getElementById("navChart");
+      if (!hist || hist.length === 0) return;
+      const W = 600, H = 220, pad = 34;
+      const vals = hist.flatMap(d => [d.navTwd, d.btcBenchNavTwd, 1000000]);
+      const minV = Math.min(...vals) * 0.992;
+      const maxV = Math.max(...vals) * 1.008;
+      const span = Math.max(maxV - minV, 10000);
+      const x = i => hist.length === 1 ? W / 2 : pad + (i / (hist.length - 1)) * (W - pad * 2);
+      const y = v => H - pad - ((v - minV) / span) * (H - pad * 2);
+
+      const baseLineY = y(1000000);
+      const ptsFund = hist.map((d, i) => `${x(i)},${y(d.navTwd)}`).join(" ");
+      const ptsBtc = hist.map((d, i) => `${x(i)},${y(d.btcBenchNavTwd)}`).join(" ");
+
+      let html = `
+        <line x1="${pad}" y1="${baseLineY}" x2="${W - pad}" y2="${baseLineY}" stroke="rgba(148,163,184,0.35)" stroke-dasharray="4 4" />
+        <text x="${pad + 4}" y="${baseLineY - 5}" fill="#94a3b8" font-size="11">NT$1,000,000 本金線</text>
+      `;
+      if (hist.length > 1) {
+        html += `<polyline fill="none" stroke="#f59e0b" stroke-width="2" points="${ptsBtc}" />`;
+        html += `<polyline fill="none" stroke="#a855f7" stroke-width="3" points="${ptsFund}" />`;
+      }
+      hist.forEach((d, i) => {
+        html += `<circle cx="${x(i)}" cy="${y(d.btcBenchNavTwd)}" r="3.5" fill="#f59e0b" />`;
+        html += `<circle cx="${x(i)}" cy="${y(d.navTwd)}" r="4.5" fill="#a855f7" stroke="#fff" stroke-width="1.5" />`;
+      });
+      const last = hist[hist.length - 1];
+      html += `<text x="${W - pad}" y="18" text-anchor="end" fill="#d8b4fe" font-size="12" font-weight="700">本基金 ${fmtTwd(last.navTwd)} (${fmtPct(last.returnPct)})</text>`;
+      html += `<text x="${W - pad}" y="34" text-anchor="end" fill="#fcd34d" font-size="11">BTC基準 ${fmtTwd(last.btcBenchNavTwd)} (${fmtPct(last.btcBenchReturnPct)})</text>`;
+      svg.innerHTML = html;
+    }
+
+    async function boot() {
+      const [pf, mk] = await Promise.all([
+        fetchJsonFallback("crypto_portfolio.json"),
+        fetchJsonFallback("crypto_market.json")
+      ]);
+      const s = pf.summary;
+      document.getElementById("lastUpdated").textContent = pf.lastUpdated;
+      document.getElementById("fxRate").textContent = pf.fxUsdTwd;
+      document.getElementById("croVerdict").textContent = pf.croVerdict || s.marketRegime;
+
+      document.getElementById("kpiNav").textContent = fmtTwd(s.navTwd);
+      document.getElementById("kpiReturn").innerHTML =
+        `累計損益 <span class="${cls(s.totalReturnTwd)}">${s.totalReturnTwd >= 0 ? "+" : ""}${fmtTwd(s.totalReturnTwd)} (${fmtPct(s.totalReturnPct)})</span>`;
+
+      document.getElementById("kpiAlpha").innerHTML = `<span class="${cls(s.alphaVsBtcPct)}">${fmtPct(s.alphaVsBtcPct)}</span>`;
+      document.getElementById("kpiBtcBench").textContent =
+        `100萬全買 BTC 基準：${fmtTwd(s.btcBenchNavTwd)} (${fmtPct(s.btcBenchReturnPct)})`;
+
+      const fng = mk.fearGreed || {};
+      const glob = mk.global || {};
+      const st = mk.stablecoins || {};
+      document.getElementById("kpiFng").innerHTML =
+        `<span class="${(fng.value || 50) <= 25 ? "neg" : (fng.value || 50) >= 75 ? "pos" : "warn"}">${fng.value ?? "-"}</span> <span style="font-size:0.9rem;color:var(--muted);">${fng.classification || ""}</span>`;
+      document.getElementById("kpiMacro").textContent =
+        `BTC.D ${glob.btcDominancePct ?? "-"}% ｜ 穩定幣 $${st.totalSupplyUsdB ?? "-"}B (7d ${fmtPct(st.change7dPct)})`;
+
+      document.getElementById("kpiCash").textContent = fmtTwd(s.cashTwd);
+      document.getElementById("kpiRatio").textContent =
+        `現金 ${s.cashRatioPct}% ｜ 持倉 ${pf.positions.length} 檔 ｜ 條件單 ${pf.pendingOrders.length} 檔`;
+      document.getElementById("feesPaid").textContent = fmtTwd(s.totalFeesPaidTwd);
+
+      // Positions
+      const posBody = document.getElementById("posBody");
+      posBody.innerHTML = pf.positions.map(p => {
+        const pct = Math.max(0, Math.min(100, ((p.currentPriceUsd - p.stopLossUsd) / Math.max(p.targetPriceUsd - p.stopLossUsd, 1e-9)) * 100));
+        return `<tr>
+          <td><strong>${p.symbol}</strong> <span style="color:var(--muted);font-size:0.78rem;">${p.name}</span><br><span class="badge b-purple">${p.sector}</span></td>
+          <td>${Number(p.quantity).toLocaleString("en-US", { maximumFractionDigits: 5 })}</td>
+          <td>${fmtUsd(p.entryPriceUsd)}</td>
+          <td><strong>${fmtUsd(p.currentPriceUsd)}</strong></td>
+          <td class="${cls(p.change24hPct)}">${fmtPct(p.change24hPct)}</td>
+          <td>${fmtTwd(p.marketValueTwd)}</td>
+          <td class="${cls(p.unrealizedPnlTwd)}"><strong>${p.unrealizedPnlTwd >= 0 ? "+" : ""}${fmtTwd(p.unrealizedPnlTwd)}</strong><br><span style="font-size:0.75rem;">${fmtPct(p.unrealizedPnlPct)}</span></td>
+          <td>
+            <span style="font-size:0.74rem;color:#fda4af;">${fmtUsd(p.stopLossUsd)}</span>
+            <span class="range-bar"><span class="range-fill" style="width:${pct}%"></span><span class="range-pin" style="left:calc(${pct}% - 2px)"></span></span>
+            <span style="font-size:0.74rem;color:#6ee7b7;">${fmtUsd(p.targetPriceUsd)}</span>
+          </td>
+          <td><span class="badge b-gold">${p.riskRewardRatio}x</span></td>
+          <td class="left thesis-cell">${p.thesis}</td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="10" style="text-align:center;color:var(--muted);">目前無現貨持倉</td></tr>`;
+
+      // Pending Orders
+      const orderBody = document.getElementById("orderBody");
+      orderBody.innerHTML = pf.pendingOrders.map(o => {
+        const isBreak = o.orderType === "BREAKOUT_BUY";
+        return `<tr>
+          <td><strong>${o.symbol}</strong> <span style="color:var(--muted);font-size:0.78rem;">${o.name}</span></td>
+          <td class="left"><span class="badge ${isBreak ? "b-cyan" : "b-gold"}">${isBreak ? "🚀 右側突破買進" : "⚡ 深跌限價低接"}</span></td>
+          <td><strong>${fmtUsd(o.triggerPriceUsd)}</strong></td>
+          <td>${fmtUsd(o.currentPriceUsd)}</td>
+          <td class="${cls(o.distancePct)}">${fmtPct(o.distancePct)}</td>
+          <td>${fmtTwd(o.allocationTwd)}</td>
+          <td style="color:#fda4af;">${fmtUsd(o.stopLossUsd)}</td>
+          <td style="color:#6ee7b7;">${fmtUsd(o.targetPriceUsd)}</td>
+          <td class="left thesis-cell">${o.thesis}</td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="9" style="text-align:center;color:var(--muted);">目前無待觸發條件掛單</td></tr>`;
+
+      // Trades
+      document.getElementById("tradeBody").innerHTML = (pf.trades || []).slice(0, 20).map(t => `
+        <tr>
+          <td>${t.date}</td>
+          <td class="left"><span class="badge ${t.action === "BUY" ? "b-green" : "b-red"}">${t.action}</span></td>
+          <td><strong>${t.symbol}</strong></td>
+          <td>${fmtUsd(t.priceUsd)}</td>
+          <td>${fmtTwd(t.amountTwd)}</td>
+        </tr>
+      `).join("");
+
+      // Market Radar
+      document.getElementById("marketBody").innerHTML = (mk.assets || []).map(a => {
+        const tBadge = a.trend.includes("多頭") ? "b-green" : a.trend.includes("站上") ? "b-cyan" : "b-red";
+        const frStr = a.fundingRatePct !== null && a.fundingRatePct !== undefined ? (a.fundingRatePct >= 0 ? "+" : "") + a.fundingRatePct.toFixed(4) + "%" : "N/A";
+        return `<tr>
+          <td><strong>${a.symbol}</strong> <span style="color:var(--muted);font-size:0.78rem;">${a.name}</span><br><span style="font-size:0.72rem;color:var(--muted);">${a.sector}</span></td>
+          <td><strong>${fmtUsd(a.priceUsd)}</strong></td>
+          <td class="${cls(a.change24hPct)}">${fmtPct(a.change24hPct)}</td>
+          <td class="${cls(a.change7dPct)}">${fmtPct(a.change7dPct)}</td>
+          <td class="${cls(a.change30dPct)}">${fmtPct(a.change30dPct)}</td>
+          <td class="${cls(a.rs30dVsBtcPct)}"><strong>${fmtPct(a.rs30dVsBtcPct)}</strong></td>
+          <td class="${(a.rsi14 || 50) <= 30 ? "neg" : (a.rsi14 || 50) >= 70 ? "pos" : ""}">${a.rsi14 ?? "-"}</td>
+          <td>${fmtUsd(a.ma20)}</td>
+          <td>${fmtUsd(a.ma200)}</td>
+          <td class="${(a.fundingRatePct || 0) < 0 ? "pos" : ""}">${frStr}</td>
+          <td class="left"><span class="badge ${tBadge}">${a.trend}</span></td>
+        </tr>`;
+      }).join("");
+
+      renderChart(pf.navHistory || []);
+    }
+    boot().catch(err => {
+      document.getElementById("croVerdict").textContent = "載入失敗：" + err.message;
+    });
+  </script>
+</body>
+</html>
