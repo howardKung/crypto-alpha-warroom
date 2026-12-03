@@ -86,21 +86,30 @@ def get_global_metrics() -> dict:
         mcap_usd = data.get("total_market_cap", {}).get("usd", 0)
         vol_usd = data.get("total_volume", {}).get("usd", 0)
         dom = data.get("market_cap_percentage", {})
-        return {
-            "totalMarketCapUsdB": round(mcap_usd / 1e9, 2),
-            "totalVolume24hUsdB": round(vol_usd / 1e9, 2),
-            "marketCapChange24hPct": round(float(data.get("market_cap_change_percentage_24h_usd", 0)), 2),
-            "btcDominancePct": round(float(dom.get("btc", 0)), 2),
-            "ethDominancePct": round(float(dom.get("eth", 0)), 2),
-        }
+        if mcap_usd:
+            return {
+                "totalMarketCapUsdB": round(mcap_usd / 1e9, 2),
+                "totalVolume24hUsdB": round(vol_usd / 1e9, 2),
+                "marketCapChange24hPct": round(float(data.get("market_cap_change_percentage_24h_usd", 0)), 2),
+                "btcDominancePct": round(float(dom.get("btc", 0)), 2),
+                "ethDominancePct": round(float(dom.get("eth", 0)), 2),
+            }
     except Exception:
-        return {
-            "totalMarketCapUsdB": None,
-            "totalVolume24hUsdB": None,
-            "marketCapChange24hPct": None,
-            "btcDominancePct": None,
-            "ethDominancePct": None,
-        }
+        pass
+    if OUT_PATH.exists():
+        try:
+            prev = json.loads(OUT_PATH.read_text(encoding="utf-8")).get("global", {})
+            if prev.get("totalMarketCapUsdB"):
+                return prev
+        except Exception:
+            pass
+    return {
+        "totalMarketCapUsdB": None,
+        "totalVolume24hUsdB": None,
+        "marketCapChange24hPct": None,
+        "btcDominancePct": None,
+        "ethDominancePct": None,
+    }
 
 
 def get_stablecoin_metrics() -> dict:

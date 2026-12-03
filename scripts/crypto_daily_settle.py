@@ -47,6 +47,18 @@ def settle():
 
     events = []
     remaining_positions = []
+    cooldowns = pf.setdefault("stopLossCooldowns", {})
+
+    # Prune expired cooldowns
+    active_cooldowns = {}
+    for k, until_iso in cooldowns.items():
+        try:
+            if datetime.fromisoformat(until_iso) > now_twt:
+                active_cooldowns[k] = until_iso
+        except Exception:
+            pass
+    cooldowns = active_cooldowns
+    pf["stopLossCooldowns"] = cooldowns
 
     # 1. Mark-to-market & Check Stop-Loss / Take-Profit
     for pos in pf.get("positions", []):
@@ -80,6 +92,9 @@ def settle():
             else:
                 loss_count += 1
 
+            if triggered_action == "STOP_LOSS":
+                cooldowns[sym] = (now_twt + timedelta(hours=4)).isoformat()
+
             emoji = "🛑【強制停損】" if triggered_action == "STOP_LOSS" else "🎯【停利出場】"
             msg = f"{emoji} 賣出 {sym} ({pos['name']}) {qty:.6g} 顆 @ ${cur_usd:,.4g}｜淨回款 NT${net_proceeds_twd:,}｜已實現損益 {pnl_twd:+,} ({pnl_pct:+.2f}%)"
             events.append(msg)
@@ -110,7 +125,7 @@ def settle():
             pos["change24hPct"] = m["change24hPct"] if m else pos.get("change24hPct", 0.0)
             remaining_positions.append(pos)
 
-    # 2. Check Conditional Pending Orders
+    # 2. Check Conditional Pending Orders (respecting 4h stop-loss cooldown)
     remaining_orders = []
     for order in pf.get("pendingOrders", []):
         sym = order["symbol"]
@@ -124,8 +139,9 @@ def settle():
         otype = order.get("orderType", "LIMIT_BUY")
         alloc_twd = float(order["allocationTwd"])
 
+        in_cooldown = (otype == "LIMIT_BUY" and sym in cooldowns)
         hit = (otype == "LIMIT_BUY" and cur_usd <= trig) or (otype == "BREAKOUT_BUY" and cur_usd >= trig)
-        if hit and cash_twd >= alloc_twd:
+        if hit and not in_cooldown and cash_twd >= alloc_twd:
             fee_twd = round(alloc_twd * SPOT_FEE_RATE)
             net_invest_twd = alloc_twd - fee_twd
             qty = round(net_invest_twd / (cur_usd * fx), 6)
