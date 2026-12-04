@@ -120,8 +120,14 @@ def build_embed(pf: dict, mk: dict, title: str, new_trades: list[dict], color: i
             "inline": False,
         })
 
+    has_sl = any(t.get("action") == "STOP_LOSS" for t in new_trades)
+    avatar_base = "https://howardkung.github.io/alpha-stock-warroom/assets/avatars"
+    username = "🚨 三部・加密毒舌風控官 CRO" if has_sl else "🪙 三部・加密百萬模擬操盤手"
+    avatar_url = f"{avatar_base}/cro_guard.jpg" if has_sl else f"{avatar_base}/paper_trader.jpg"
+
     return {
-        "username": "🪙 第三事業部 · 加密戰情室",
+        "username": username,
+        "avatar_url": avatar_url,
         "embeds": [
             {
                 "title": title,
