@@ -1,9 +1,7 @@
 name: 24/7 Crypto Alpha 20m Auto-Trade & Settlement (0-Quota)
 
 on:
-  schedule:
-    # 24/7 全年無休：每 20 分鐘自動巡檢撮合（停損/停利/條件單＋淨值結算）
-    - cron: '*/20 * * * *'
+  # 已改由 Contabo VPS (alpha_cron.sh) 24/7 每 20 分鐘準點呼叫 workflow_dispatch（:00 / :20 / :40）
   workflow_dispatch:
 
 concurrency:
