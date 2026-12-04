@@ -26,11 +26,16 @@ jobs:
       - name: Run 24/7 Crypto 20m Mark-to-Market & Order Execution
         run: python3 scripts/crypto_daily_settle.py
 
-      - name: Commit updated crypto portfolio & market snapshot
+      - name: Send Discord Trade Alert or Scheduled Brief (08:00 / 20:00 TWT)
+        env:
+          DISCORD_WEBHOOK_DIV3: ${{ secrets.DISCORD_WEBHOOK_DIV3 }}
+        run: python3 scripts/send_discord_alert.py
+
+      - name: Commit updated crypto portfolio, market snapshot & Discord state
         run: |
           git config user.name "Crypto Alpha Paper Bot"
           git config user.email "crypto-bot@project-lifeblood.local"
-          git add crypto_portfolio.json crypto_market.json daily-reports/
+          git add crypto_portfolio.json crypto_market.json daily-reports/ discord_dispatch_state.json
           if ! git diff --cached --quiet; then
             git commit -m "🪙 Crypto 20m auto-settle $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M TWT')"
             git pull --rebase -X ours origin main
