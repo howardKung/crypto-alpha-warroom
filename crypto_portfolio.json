@@ -3,9 +3,9 @@
   "inceptionDate": "2026-12-03",
   "currency": "TWD",
   "initialCapitalTwd": 1000000,
-  "lastUpdated": "2026-12-05 08:20:09 (台灣時間)",
+  "lastUpdated": "2026-12-05 08:35:00 (台灣時間)",
   "fxUsdTwd": 33.039,
-  "croVerdict": "極端恐慌(F&G=13)疊加穩定幣30日失血4.49%，砍除SOL/TAO/AVAX高Beta毒藥與3%碎肉單，重塑防插針寬停損與2.5+盈虧比；核定48%現貨建倉(含22% PAXG避險、僅26%加密曝險)＋32%左右側條件單，首輪死守52%防爆現金。",
+  "croVerdict": "【2026-12-05 事件觸發深度重審】大盤急殺清算(BTC -14.1% 至 $45,234, ETH -12.1%, 總市值 -14.7%)疊加 F&G=9 極端恐慌、穩定幣 30d 失血 -4.46%、BTC ETF 單日撤資 $7.16 億與量子恐慌。嚴守 61.3% 防爆現金(NT$596,263)絕不逆勢攤平；依 F&G<=10 寬停損防插針鐵律，將 ETH 停損由 $1,390(+2.1% 死線)放寬至 $1,260 避開 $1,300 掃針區(目標 $2,020, R/R=2.26)、NEAR 停損放寬至 $2.68 避開 $2.70 低點(目標 $4.12, R/R=2.29)、PAXG 目標調至 $3,960(R/R=2.25)；右側突破單 LINK($8.90) 與 BNB($550) 貼合最新 20MA 動態校準。",
   "benchmarks": {
     "btcBasePriceUsd": 57337.87,
     "btcInitNetTwd": 999000,
@@ -46,11 +46,11 @@
       "unrealizedPnlTwd": 6469,
       "unrealizedPnlPct": 2.94,
       "change24hPct": 0.87,
-      "targetPriceUsd": 3950,
-      "expectedReturnPct": 8.06,
+      "targetPriceUsd": 3960,
+      "expectedReturnPct": 8.34,
       "stopLossUsd": 3520,
-      "riskRewardRatio": 2.18,
-      "thesis": "鏈上黃金避險核心，30日跑贏BTC+18.59%且日內強勢收紅；停損放寬至3520(-3.70%)避開24h低點3601掃針，目標MA50上方3950，R/R=2.18>=2.0。",
+      "riskRewardRatio": 2.25,
+      "thesis": "鏈上黃金避險核心，30日跑贏BTC+32.56%且日內逆勢收紅(+0.87%)站上20MA；停損維持3520(-3.70%)避開24h低點3615掃針，目標MA50上方3960，R/R=2.25>=2.2。",
       "status": "OPEN"
     },
     {
@@ -69,11 +69,11 @@
       "unrealizedPnlTwd": -5397,
       "unrealizedPnlPct": -6.75,
       "change24hPct": -16.48,
-      "targetPriceUsd": 3.92,
-      "expectedReturnPct": 25.72,
-      "stopLossUsd": 2.81,
-      "riskRewardRatio": 2.6,
-      "thesis": "全市場唯一站上20MA與200MA且量增1.57x、負費率-0.0033%、RS+7.34%強勢股；嚴控8%<=12%上限，停損退至MA200下方2.81(-9.88%)防假破線，目標3.92，R/R=2.60>=2.5。",
+      "targetPriceUsd": 4.12,
+      "expectedReturnPct": 32.14,
+      "stopLossUsd": 2.68,
+      "riskRewardRatio": 2.29,
+      "thesis": "全市場唯一仍守住200MA($2.8515)且30d RS+19.85%最強加密幣，但24h低點曾探$2.70且資費轉正(+11.0% APR)；嚴控8%不加碼，停損退至24h低點下方2.68防插針，目標4.12，R/R=2.29>=2.2。",
       "status": "OPEN"
     },
     {
@@ -92,11 +92,11 @@
       "unrealizedPnlTwd": -4022,
       "unrealizedPnlPct": -5.03,
       "change24hPct": -12.11,
-      "targetPriceUsd": 1795,
-      "expectedReturnPct": 20.23,
-      "stopLossUsd": 1390,
-      "riskRewardRatio": 2.93,
-      "thesis": "ETH.D跌破10%弱勢且RSI=25.7，改1500整數關卡接針，停損1390(-7.33%)、目標1795，R/R=2.68>=2.5，限縮8%水位。",
+      "targetPriceUsd": 2020,
+      "expectedReturnPct": 35.3,
+      "stopLossUsd": 1260,
+      "riskRewardRatio": 2.26,
+      "thesis": "ETH ETF連13日撤資且資費仍正(+4.2% APR)，24h低點曾插針$1,300；原$1,390距現價僅+2.1%極易遭掃針，依F&G=9寬停損鐵律下調至$1,260(-11.2%緩衝)、目標MA50/200區$2,020，R/R=2.26>=2.2，嚴禁攤平。",
       "status": "OPEN"
     }
   ],
@@ -107,13 +107,13 @@
       "name": "Chainlink",
       "sector": "RWA / 預言機",
       "orderType": "BREAKOUT_BUY",
-      "triggerPriceUsd": 9.05,
+      "triggerPriceUsd": 8.9,
       "currentPriceUsd": 7.525,
-      "distancePct": 20.27,
+      "distancePct": 18.27,
       "allocationTwd": 60000,
-      "targetPriceUsd": 10.9,
-      "stopLossUsd": 8.38,
-      "thesis": "RWA龍頭RS+5.2%抗跌，須確認突破站穩MA20(9.01)至9.05再追6%，停損8.38(-7.40%)、目標10.90，R/R=2.76>=2.5。"
+      "targetPriceUsd": 10.6,
+      "stopLossUsd": 8.2,
+      "thesis": "RWA龍頭RS+11.03%抗跌且負資費(-4.3% APR)，但仍處三線之下；須確認放量突破站穩最新MA20($8.85)至8.90再追6%，停損8.20(-7.87%)、目標10.60，R/R=2.43>=2.2。"
     },
     {
       "id": "CORD-04",
@@ -121,13 +121,13 @@
       "name": "BNB",
       "sector": "交易所生態",
       "orderType": "BREAKOUT_BUY",
-      "triggerPriceUsd": 566.0,
+      "triggerPriceUsd": 550.0,
       "currentPriceUsd": 432.24,
-      "distancePct": 30.95,
+      "distancePct": 27.24,
       "allocationTwd": 60000,
-      "targetPriceUsd": 680,
-      "stopLossUsd": 524,
-      "thesis": "日量62.4M且RS+4.3%抗跌藍籌BNB作為右側突破標的；站上MA20(564.1)至566追擊6%，停損524(-7.42%)、目標680，R/R=2.71>=2.5。"
+      "targetPriceUsd": 650,
+      "stopLossUsd": 508,
+      "thesis": "日量271.2M且RS+3.22%抗跌藍籌BNB作為右側突破標的；須站上最新MA20($546.9)至550追擊6%，停損508(-7.64%)、目標650，R/R=2.38>=2.2。"
     }
   ],
   "trades": [
