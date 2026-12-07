@@ -1,0 +1,164 @@
+{
+  "division": "div3",
+  "roleName": "🧭 策略復盤校準官",
+  "policy": "只客觀記帳與提出規則誤差觀察提案，絕不自動修改交易參數、槓桿鐵律或下單。",
+  "updatedAt": "2026-12-07 09:31:35 TWT",
+  "latestDate": "2026-12-07",
+  "latestGrade": "RED",
+  "rolling14d": {
+    "runs": 1,
+    "greenCount": 0,
+    "yellowCount": 0,
+    "redCount": 1,
+    "ruleCounts": {
+      "CRYPTO_STOP_WHIPSAW": 1,
+      "CRYPTO_BAD_ENTRY": 1
+    }
+  },
+  "snapshots": [
+    {
+      "date": "2026-12-07",
+      "navTwd": 967687,
+      "alphaVsBtcPct": 15.9,
+      "fearGreed": 6,
+      "assets": {
+        "BTC": {
+          "priceUsd": 46296.8,
+          "ma20": 56967.1105,
+          "fundingAprPct": -1.5,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "ETH": {
+          "priceUsd": 1434.58,
+          "ma20": 1625.414,
+          "fundingAprPct": -0.3,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "SOL": {
+          "priceUsd": 60.93,
+          "ma20": 68.713,
+          "fundingAprPct": -3.9,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "BNB": {
+          "priceUsd": 458.57,
+          "ma20": 532.957,
+          "fundingAprPct": 0.2,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "LINK": {
+          "priceUsd": 7.548,
+          "ma20": 8.6675,
+          "fundingAprPct": -7.2,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "SUI": {
+          "priceUsd": 0.5866,
+          "ma20": 0.6485,
+          "fundingAprPct": 0.8,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "AAVE": {
+          "priceUsd": 85.83,
+          "ma20": 93.667,
+          "fundingAprPct": -8.5,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "AVAX": {
+          "priceUsd": 5.679,
+          "ma20": 6.3875,
+          "fundingAprPct": -0.9,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "TAO": {
+          "priceUsd": 155.0,
+          "ma20": 177.76,
+          "fundingAprPct": 7.6,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "NEAR": {
+          "priceUsd": 2.847,
+          "ma20": 3.0301,
+          "fundingAprPct": 10.7,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "XRP": {
+          "priceUsd": 0.7692,
+          "ma20": 0.8978,
+          "fundingAprPct": -2.3,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "DOGE": {
+          "priceUsd": 0.04907,
+          "ma20": 0.055,
+          "fundingAprPct": -3.4,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "PAXG": {
+          "priceUsd": 3748.26,
+          "ma20": 3645.418,
+          "fundingAprPct": 0.0,
+          "trend": "短線反彈 (站上20MA)"
+        }
+      },
+      "negFundingWatch": []
+    }
+  ],
+  "entries": [
+    {
+      "date": "2026-12-07",
+      "timestamp": "2026-12-07 09:31:35 TWT",
+      "grade": "RED",
+      "baselineInitialized": true,
+      "navTwd": 967687,
+      "alphaVsBtcPct": 15.9,
+      "fearGreed": 6,
+      "findingCount": 2,
+      "goodCallCount": 3,
+      "findings": [
+        {
+          "severity": "RED",
+          "ruleCode": "CRYPTO_STOP_WHIPSAW",
+          "symbol": "NEAR",
+          "detail": "NEAR 於 2026-12-05 停損 @ $2.676，目前反彈至 $2.847（+6.39%），疑似停損遭插針洗出。"
+        },
+        {
+          "severity": "YELLOW",
+          "ruleCode": "CRYPTO_BAD_ENTRY",
+          "symbol": "ETH",
+          "detail": "ETH 於 2026-12-05 進場 @ $1,492.99，現價 $1,434.58（-3.91%），先記帳觀察是否貼近支撐誤判。"
+        }
+      ],
+      "goodCalls": [
+        {
+          "symbol": "BTC",
+          "detail": "✅ 加密停損避險正確：BTC @ $49,129.36（2026-12-05）砍倉後目前 $46,296.80（-5.77%），成功守住淨值。"
+        },
+        {
+          "symbol": "BTC",
+          "detail": "✅ 加密停損避險正確：BTC @ $51,826.09（2026-12-03）砍倉後目前 $46,296.80（-10.67%），成功守住淨值。"
+        },
+        {
+          "symbol": "PORTFOLIO_ALPHA",
+          "detail": "✅ 防爆風控有效：三部累計跑贏 BTC 基準 +15.90%（現保底現金 68.7% · F&G=6）。"
+        }
+      ]
+    }
+  ],
+  "ruleProposals": [
+    {
+      "id": "PROP-DIV3-CRYPTO_STOP_WHIPSAW-20261207",
+      "ruleCode": "CRYPTO_STOP_WHIPSAW",
+      "ruleName": "加密停損過窄遭插針洗盤",
+      "targetFile": "crypto_portfolio.json / crypto_daily_settle.py",
+      "status": "pending_boss_review",
+      "occurrences14d": 1,
+      "evidence": [
+        "[2026-12-07] NEAR 於 2026-12-05 停損 @ $2.676，目前反彈至 $2.847（+6.39%），疑似停損遭插針洗出。"
+      ],
+      "suggestedObservation": "停損後迅速強彈回收，檢視該幣種停損幅度是否低於加密日內常見插針波動（建議防爆寬停損 8%~12% 或置於支撐外）。",
+      "createdAt": "2026-12-07",
+      "lastSeenAt": "2026-12-07"
+    }
+  ]
+}
