@@ -2,7 +2,7 @@
   "division": "div3",
   "roleName": "🧭 策略復盤校準官",
   "policy": "只客觀記帳與提出規則誤差觀察提案，絕不自動修改交易參數、槓桿鐵律或下單。",
-  "updatedAt": "2026-12-07 09:31:35 TWT",
+  "updatedAt": "2026-12-07 09:32:29 TWT",
   "latestDate": "2026-12-07",
   "latestGrade": "RED",
   "rolling14d": {
@@ -107,7 +107,7 @@
   "entries": [
     {
       "date": "2026-12-07",
-      "timestamp": "2026-12-07 09:31:35 TWT",
+      "timestamp": "2026-12-07 09:32:29 TWT",
       "grade": "RED",
       "baselineInitialized": true,
       "navTwd": 967687,
