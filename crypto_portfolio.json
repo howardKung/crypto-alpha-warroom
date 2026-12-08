@@ -5,7 +5,7 @@
   "initialCapitalTwd": 1000000,
   "lastUpdated": "2026-12-08 10:20:10 (台灣時間)",
   "fxUsdTwd": 32.985,
-  "croVerdict": "【2026-12-06 事件觸發深度重審｜SOL 永續極端負費率 -24.4% APR 軋空前兆】① F&G=8(極度恐慌) 疊加穩定幣 30d 失血 -4.48%、BTC 資費仍正(+4.8% APR)且 ETF/鏈上拋壓未止，嚴守 68.8% 防爆現金(NT$664,964) 絕不左側接刀！② 負費率軋空雷達：SOL(-24.4% APR / OI $150.8M)、AAVE(-22.0%)、TAO(-21.5%) 與 ETH 轉負(-7.9% APR) 雖具空頭擁擠條件，但全數仍壓制於 20MA/50MA/200MA 之下；③ 現有持倉 PAXG(+2.90%) 與 ETH($1,260 寬停損, 不移動停損亦不攤平) 續抱；④ 右側突破單貼合最新 20MA 校準：LINK($8.80, R/R=2.29)、BNB($542, R/R=2.29)，並新增 SOL($70.0, 停損$64.5, 目標$83.0, R/R=2.36) 僅在放量站上 20MA($69.32) 後右側追擊。",
+  "croVerdict": "【2026-12-08 事件觸發深度重審｜極度恐慌抄底監控區 F&G=7】① F&G=7(極度恐慌，7日均8.7) 疊加穩定幣 30d 仍失血 -3.73%、ETF 持續流出及量子/AI資安疑慮，週末 BTC 曾下探 $41,185 後反彈至 $47,118，嚴守 68.7% 防爆現金(NT$664,964) 絕不左側接刀！② 全市場 0 檔乖離 20MA >15%，11 檔加密資產仍壓制於三線之下；BTC 資費轉微負(-1.6% APR)、XRP(-14.8%)/SUI(-8.1%) 負費率，SOL 負費率已收斂(+6.5% APR)；③ 現有持倉 PAXG(+2.90%, 站上20MA) 與 ETH($1,260 寬停損, 不移動停損亦不攤平) 續抱；④ 右側突破單貼合最新 20MA 下修校準：LINK($8.65, 停損$8.00, 目標$10.10, R/R=2.23)、BNB($528.0, 停損$488.0, 目標$620.0, R/R=2.30)、SOL($68.5, 停損$63.0, 目標$81.0, R/R=2.27)，僅在放量站上 20MA 後右側追擊。",
   "benchmarks": {
     "btcBasePriceUsd": 57337.87,
     "btcInitNetTwd": 999000,
@@ -84,13 +84,13 @@
       "name": "Chainlink",
       "sector": "RWA / 預言機",
       "orderType": "BREAKOUT_BUY",
-      "triggerPriceUsd": 8.8,
+      "triggerPriceUsd": 8.65,
       "currentPriceUsd": 7.367,
-      "distancePct": 19.45,
+      "distancePct": 17.42,
       "allocationTwd": 60000,
-      "targetPriceUsd": 10.4,
-      "stopLossUsd": 8.1,
-      "thesis": "RWA龍頭RS+9.98%抗跌且負資費(-3.5% APR)，但仍處三線之下；貼合最新MA20($8.7502)下修觸發價至8.80右側追擊6%，停損8.10(-7.95%)、目標10.40，R/R=2.29>=2.2。"
+      "targetPriceUsd": 10.1,
+      "stopLossUsd": 8.0,
+      "thesis": "RWA龍頭RS+7.81%抗跌，仍處三線之下；貼合最新MA20($8.5754)下修觸發價至8.65右側追擊6%，停損8.00(-7.51%)、目標10.10(+16.76%)，R/R=2.23>=2.2。"
     },
     {
       "id": "CORD-04",
@@ -98,13 +98,13 @@
       "name": "BNB",
       "sector": "交易所生態",
       "orderType": "BREAKOUT_BUY",
-      "triggerPriceUsd": 542.0,
+      "triggerPriceUsd": 528.0,
       "currentPriceUsd": 447.72,
-      "distancePct": 21.06,
+      "distancePct": 17.93,
       "allocationTwd": 60000,
-      "targetPriceUsd": 638,
-      "stopLossUsd": 500,
-      "thesis": "RS+5.14%且負資費(-6.6% APR)藍籌BNB；貼合最新MA20($539.0)下修觸發價至542.0右側追擊6%，停損500(-7.75%)、目標638，R/R=2.29>=2.2。"
+      "targetPriceUsd": 620.0,
+      "stopLossUsd": 488.0,
+      "thesis": "RS+2.39%且負資費(-2.4% APR)藍籌BNB；貼合最新MA20($525.79)下修觸發價至528.0右側追擊6%，停損488.0(-7.58%)、目標620.0(+17.42%)，R/R=2.30>=2.2。"
     },
     {
       "id": "CORD-05",
@@ -112,13 +112,13 @@
       "name": "Solana",
       "sector": "高效能公鏈",
       "orderType": "BREAKOUT_BUY",
-      "triggerPriceUsd": 70.0,
+      "triggerPriceUsd": 68.5,
       "currentPriceUsd": 59.34,
-      "distancePct": 17.96,
+      "distancePct": 15.44,
       "allocationTwd": 60000,
-      "targetPriceUsd": 83.0,
-      "stopLossUsd": 64.5,
-      "thesis": "永續負費率極端(-24.4% APR)且OKX OI達$150.84M具軋空潛力，但現價仍低於20MA(-14.76%)嚴禁左側搶反彈；設定放量突破站穩MA20($69.32)至70.0右側追擊6%，停損64.5(-7.86%)、目標83.0，R/R=2.36>=2.2。"
+      "targetPriceUsd": 81.0,
+      "stopLossUsd": 63.0,
+      "thesis": "OKX OI達$157.63M、RS+5.62%，但現價仍低於20MA(-12.62%)嚴禁左側搶反彈；貼合最新MA20($67.91)下修觸發價至68.5右側追擊6%，停損63.0(-8.03%)、目標81.0(+18.25%)，R/R=2.27>=2.2。"
     }
   ],
   "trades": [
