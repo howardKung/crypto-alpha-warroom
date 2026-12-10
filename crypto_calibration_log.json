@@ -2,16 +2,16 @@
   "division": "div3",
   "roleName": "🧭 策略復盤校準官",
   "policy": "只客觀記帳與提出規則誤差觀察提案，絕不自動修改交易參數、槓桿鐵律或下單。",
-  "updatedAt": "2026-12-09 08:05:13 TWT",
-  "latestDate": "2026-12-09",
-  "latestGrade": "RED",
+  "updatedAt": "2026-12-10 08:05:09 TWT",
+  "latestDate": "2026-12-10",
+  "latestGrade": "YELLOW",
   "rolling14d": {
-    "runs": 3,
+    "runs": 4,
     "greenCount": 0,
-    "yellowCount": 0,
+    "yellowCount": 1,
     "redCount": 3,
     "ruleCounts": {
-      "CRYPTO_STOP_WHIPSAW": 3,
+      "CRYPTO_STOP_WHIPSAW": 4,
       "CRYPTO_BAD_ENTRY": 2
     }
   },
@@ -276,9 +276,140 @@
         }
       },
       "negFundingWatch": []
+    },
+    {
+      "date": "2026-12-10",
+      "navTwd": 974286,
+      "alphaVsBtcPct": 9.47,
+      "fearGreed": 5,
+      "assets": {
+        "BTC": {
+          "priceUsd": 50415.65,
+          "ma20": 55232.1895,
+          "fundingAprPct": -4.0,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "ETH": {
+          "priceUsd": 1510.3,
+          "ma20": 1590.435,
+          "fundingAprPct": -5.2,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "SOL": {
+          "priceUsd": 62.41,
+          "ma20": 67.0635,
+          "fundingAprPct": -2.5,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "BNB": {
+          "priceUsd": 457.86,
+          "ma20": 515.467,
+          "fundingAprPct": -3.9,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "LINK": {
+          "priceUsd": 7.564,
+          "ma20": 8.449,
+          "fundingAprPct": -6.2,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "SUI": {
+          "priceUsd": 0.6006,
+          "ma20": 0.6342,
+          "fundingAprPct": -10.2,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "AAVE": {
+          "priceUsd": 92.68,
+          "ma20": 91.714,
+          "fundingAprPct": -8.3,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "AVAX": {
+          "priceUsd": 5.777,
+          "ma20": 6.2165,
+          "fundingAprPct": -16.2,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "TAO": {
+          "priceUsd": 150.1,
+          "ma20": 171.865,
+          "fundingAprPct": 0.3,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "NEAR": {
+          "priceUsd": 2.808,
+          "ma20": 2.9939,
+          "fundingAprPct": -19.2,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "XRP": {
+          "priceUsd": 0.8154,
+          "ma20": 0.8778,
+          "fundingAprPct": 1.1,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "DOGE": {
+          "priceUsd": 0.04935,
+          "ma20": 0.0538,
+          "fundingAprPct": -0.3,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "PAXG": {
+          "priceUsd": 3796.4,
+          "ma20": 3668.4315,
+          "fundingAprPct": 0.0,
+          "trend": "短線反彈 (站上20MA)"
+        }
+      },
+      "negFundingWatch": [
+        {
+          "symbol": "AVAX",
+          "priceUsd": 5.777,
+          "fundingAprPct": -16.2
+        },
+        {
+          "symbol": "NEAR",
+          "priceUsd": 2.808,
+          "fundingAprPct": -19.2
+        }
+      ]
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-10",
+      "timestamp": "2026-12-10 08:05:09 TWT",
+      "grade": "YELLOW",
+      "baselineInitialized": false,
+      "navTwd": 974286,
+      "alphaVsBtcPct": 9.47,
+      "fearGreed": 5,
+      "findingCount": 1,
+      "goodCallCount": 3,
+      "findings": [
+        {
+          "severity": "YELLOW",
+          "ruleCode": "CRYPTO_STOP_WHIPSAW",
+          "symbol": "NEAR",
+          "detail": "NEAR 停損 @ $2.676 後回彈至 $2.808（+4.93%），列入停損寬度觀察。"
+        }
+      ],
+      "goodCalls": [
+        {
+          "symbol": "BTC",
+          "detail": "⚪ 加密停損後震盪持平：BTC @ $49,129.36（2026-12-05）砍倉後目前 $50,415.65（+2.62%），尚未見洗盤。"
+        },
+        {
+          "symbol": "BTC",
+          "detail": "✅ 加密停損避險正確：BTC @ $51,826.09（2026-12-03）砍倉後目前 $50,415.65（-2.72%），成功守住淨值。"
+        },
+        {
+          "symbol": "PORTFOLIO_ALPHA",
+          "detail": "✅ 防爆風控有效：三部累計跑贏 BTC 基準 +9.47%（現保底現金 68.3% · F&G=5）。"
+        }
+      ]
+    },
     {
       "date": "2026-12-09",
       "timestamp": "2026-12-09 08:05:13 TWT",
@@ -405,7 +536,7 @@
       ],
       "suggestedObservation": "進場 72 小時內明顯回撤，觀察是否於 F&G 極端恐慌未止跌前過早進場，或缺少 20MA 站穩確認。",
       "createdAt": "2026-12-09",
-      "lastSeenAt": "2026-12-09"
+      "lastSeenAt": "2026-12-10"
     },
     {
       "id": "PROP-DIV3-CRYPTO_STOP_WHIPSAW-20261207",
@@ -413,15 +544,16 @@
       "ruleName": "加密停損過窄遭插針洗盤",
       "targetFile": "crypto_portfolio.json / crypto_daily_settle.py",
       "status": "pending_boss_review",
-      "occurrences14d": 3,
+      "occurrences14d": 4,
       "evidence": [
+        "[2026-12-10] NEAR 停損 @ $2.676 後回彈至 $2.808（+4.93%），列入停損寬度觀察。",
         "[2026-12-09] NEAR 於 2026-12-05 停損 @ $2.676，目前反彈至 $2.935（+9.68%），疑似停損遭插針洗出。",
         "[2026-12-08] NEAR 於 2026-12-05 停損 @ $2.676，目前反彈至 $2.928（+9.42%），疑似停損遭插針洗出。",
         "[2026-12-07] NEAR 於 2026-12-05 停損 @ $2.676，目前反彈至 $2.847（+6.39%），疑似停損遭插針洗出。"
       ],
       "suggestedObservation": "停損後迅速強彈回收，檢視該幣種停損幅度是否低於加密日內常見插針波動（建議防爆寬停損 8%~12% 或置於支撐外）。",
       "createdAt": "2026-12-07",
-      "lastSeenAt": "2026-12-09"
+      "lastSeenAt": "2026-12-10"
     }
   ]
 }
