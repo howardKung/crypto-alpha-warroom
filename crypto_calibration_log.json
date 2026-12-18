@@ -2,12 +2,12 @@
   "division": "div3",
   "roleName": "🧭 策略復盤校準官",
   "policy": "只客觀記帳與提出規則誤差觀察提案，絕不自動修改交易參數、槓桿鐵律或下單。",
-  "updatedAt": "2026-12-17 08:05:08 TWT",
-  "latestDate": "2026-12-17",
+  "updatedAt": "2026-12-18 08:05:31 TWT",
+  "latestDate": "2026-12-18",
   "latestGrade": "GREEN",
   "rolling14d": {
-    "runs": 11,
-    "greenCount": 6,
+    "runs": 12,
+    "greenCount": 7,
     "yellowCount": 2,
     "redCount": 3,
     "ruleCounts": {
@@ -996,9 +996,118 @@
           "fundingAprPct": -16.5
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "navTwd": 964062,
+      "alphaVsBtcPct": 17.92,
+      "fearGreed": 8,
+      "assets": {
+        "BTC": {
+          "priceUsd": 44854.75,
+          "ma20": 49209.5035,
+          "fundingAprPct": 5.7,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "ETH": {
+          "priceUsd": 1439.04,
+          "ma20": 1481.7865,
+          "fundingAprPct": 5.1,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "SOL": {
+          "priceUsd": 56.14,
+          "ma20": 60.977,
+          "fundingAprPct": 6.6,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "BNB": {
+          "priceUsd": 435.6,
+          "ma20": 468.783,
+          "fundingAprPct": 11.0,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "LINK": {
+          "priceUsd": 7.457,
+          "ma20": 7.6905,
+          "fundingAprPct": 11.0,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "SUI": {
+          "priceUsd": 0.5583,
+          "ma20": 0.5911,
+          "fundingAprPct": 11.0,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "AAVE": {
+          "priceUsd": 91.62,
+          "ma20": 88.8445,
+          "fundingAprPct": 2.2,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "AVAX": {
+          "priceUsd": 5.914,
+          "ma20": 5.8462,
+          "fundingAprPct": 11.0,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "TAO": {
+          "priceUsd": 159.2,
+          "ma20": 157.495,
+          "fundingAprPct": 11.0,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "NEAR": {
+          "priceUsd": 2.228,
+          "ma20": 2.737,
+          "fundingAprPct": 5.7,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "XRP": {
+          "priceUsd": 0.7625,
+          "ma20": 0.8054,
+          "fundingAprPct": 11.0,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "DOGE": {
+          "priceUsd": 0.04562,
+          "ma20": 0.0496,
+          "fundingAprPct": 11.0,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "PAXG": {
+          "priceUsd": 3674.85,
+          "ma20": 3695.965,
+          "fundingAprPct": 0.0,
+          "trend": "空頭壓制 (三線之下)"
+        }
+      },
+      "negFundingWatch": []
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-18",
+      "timestamp": "2026-12-18 08:05:31 TWT",
+      "grade": "GREEN",
+      "baselineInitialized": false,
+      "navTwd": 964062,
+      "alphaVsBtcPct": 17.92,
+      "fearGreed": 8,
+      "findingCount": 0,
+      "goodCallCount": 2,
+      "findings": [],
+      "goodCalls": [
+        {
+          "symbol": "PORTFOLIO_ALPHA",
+          "detail": "✅ 防爆風控有效：三部累計跑贏 BTC 基準 +17.92%（現保底現金 69.0% · F&G=8）。"
+        },
+        {
+          "symbol": "SUI",
+          "detail": "✅ 負資費軋空命中：SUI(APR -16.5%) 前日至今反彈 +5.76%。"
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "timestamp": "2026-12-17 08:05:08 TWT",
@@ -1303,7 +1412,7 @@
       ],
       "suggestedObservation": "進場 72 小時內明顯回撤，觀察是否於 F&G 極端恐慌未止跌前過早進場，或缺少 20MA 站穩確認。",
       "createdAt": "2026-12-09",
-      "lastSeenAt": "2026-12-17"
+      "lastSeenAt": "2026-12-18"
     },
     {
       "id": "PROP-DIV3-CRYPTO_STOP_WHIPSAW-20261207",
@@ -1320,7 +1429,7 @@
       ],
       "suggestedObservation": "停損後迅速強彈回收，檢視該幣種停損幅度是否低於加密日內常見插針波動（建議防爆寬停損 8%~12% 或置於支撐外）。",
       "createdAt": "2026-12-07",
-      "lastSeenAt": "2026-12-17"
+      "lastSeenAt": "2026-12-18"
     }
   ]
 }
