@@ -174,7 +174,7 @@ def evaluate_crypto_conditions(now_tw: datetime) -> tuple[list[tuple[str, str]],
     if len(matched_news) >= 2:
         hits.append(("CRYPTO_NEWS_EVENT", f"加密重大新聞催化/風險({len(matched_news)}則: {matched_news[0][:26]}...)"))
 
-    # 7. Anti-FOMO Right-Side Crypto Breakout (Above 20MA & 50MA, 24h >= +5%, vol >= 1.5x, 20MA bias <= 15%)
+    # 7. Anti-FOMO Right-Side Crypto Breakout (Above 20MA & 50MA, 24h >= +5%, vol >= 1.5x, 20MA bias <= 15%, funding < +10% APR)
     breakouts = []
     for a in assets:
         sym = str(a.get("symbol") or "")
@@ -186,6 +186,9 @@ def evaluate_crypto_conditions(now_tw: datetime) -> tuple[list[tuple[str, str]],
         chg24 = float(a.get("change24hPct") or 0)
         volr = float(a.get("volRatio20d") or 0)
         bias20 = float(a.get("biasMa20Pct") or 0)
+        funding_apr = float(a.get("fundingAprPct") or 0)
+        if funding_apr >= 10.0:
+            continue
         if sym == "BTC" and ma20 > 0 and px >= ma20 and chg24 >= 3.5 and volr >= 1.3 and bias20 <= 12.0:
             breakouts.append(f"BTC收復月線@${px:,.0f}({chg24:+.1f}%,量{volr:.1f}x)")
         elif ma20 > 0 and ma50 > 0 and px >= ma20 and px >= ma50 and chg24 >= 5.0 and volr >= 1.5 and bias20 <= 15.0:

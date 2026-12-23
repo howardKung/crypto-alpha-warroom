@@ -11,9 +11,6 @@
 - ✅ 防爆風控有效：三部累計跑贏 BTC 基準 +12.27%（現保底現金 62.8% · F&G=10）。
 
 ## 三、待大 Boss 審閱之規則調整提案（Pending Proposals）
-- 📋 **PROP-DIV3-CRYPTO_BAD_ENTRY-20261209**（`CRYPTO_BAD_ENTRY` · 近 14 日出現 `2` 次）
-  - 涉及檔案：`crypto_portfolio.json / scripts/check_crypto_storm_trigger.py`
-  - 建議觀察方向：進場 72 小時內明顯回撤，觀察是否於 F&G 極端恐慌未止跌前過早進場，或缺少 20MA 站穩確認。
-- 📋 **PROP-DIV3-CRYPTO_STOP_WHIPSAW-20261207**（`CRYPTO_STOP_WHIPSAW` · 近 14 日出現 `2` 次）
-  - 涉及檔案：`crypto_portfolio.json / crypto_daily_settle.py`
-  - 建議觀察方向：停損後迅速強彈回收，檢視該幣種停損幅度是否低於加密日內常見插針波動（建議防爆寬停損 8%~12% 或置於支撐外）。
+- 目前無待決規則提案（大 Boss 已於 `2026-12-23` 全部拍板結案）：
+  - ✅ **PROP-DIV3-CRYPTO_BAD_ENTRY-20261209**（`approved`）：已於 `crypto_daily_settle.py` 與 `check_crypto_storm_trigger.py` 落地收緊濾網（`F&G <= 10` 或穩定幣 30d < 0 期間禁止未站穩 `20MA` 左側開新倉；右側突破單強制 `volRatio20d >= 0.85` 且排除永續資費 `>= +10% APR` 擁擠標的）。
+  - 🛑 **PROP-DIV3-CRYPTO_STOP_WHIPSAW-20261207**（`rejected`）：正式駁回原 `NEAR` 放寬停損提案，維持原有防爆硬停損紀律；黃金避險（`PAXG`）與高波動山寨幣停損寬度分級改列長期觀察。

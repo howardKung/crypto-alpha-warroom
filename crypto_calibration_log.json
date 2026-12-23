@@ -1675,7 +1675,7 @@
       "ruleCode": "CRYPTO_BAD_ENTRY",
       "ruleName": "新進場短期承壓／假突破或左側接刀",
       "targetFile": "crypto_portfolio.json / scripts/check_crypto_storm_trigger.py",
-      "status": "pending_boss_review",
+      "status": "approved",
       "occurrences14d": 2,
       "evidence": [
         "[2026-12-22] LINK 於 2026-12-19 進場 @ $8.052，現價 $7.695（-4.43%），先記帳觀察是否貼近支撐誤判。",
@@ -1683,14 +1683,16 @@
       ],
       "suggestedObservation": "進場 72 小時內明顯回撤，觀察是否於 F&G 極端恐慌未止跌前過早進場，或缺少 20MA 站穩確認。",
       "createdAt": "2026-12-09",
-      "lastSeenAt": "2026-12-22"
+      "lastSeenAt": "2026-12-22",
+      "resolvedAt": "2026-12-23",
+      "bossDecision": "大 Boss 批准 AI 建議：已於 crypto_daily_settle.py 與 check_crypto_storm_trigger.py 落地收緊濾網（F&G<=10 或穩定幣 30d<0 禁未站穩 20MA 左側開新倉；右側突破單強制 volRatio20d>=0.85 且排除資費>=+10% APR 擁擠標的）。"
     },
     {
       "id": "PROP-DIV3-CRYPTO_STOP_WHIPSAW-20261207",
       "ruleCode": "CRYPTO_STOP_WHIPSAW",
       "ruleName": "加密停損過窄遭插針洗盤",
       "targetFile": "crypto_portfolio.json / crypto_daily_settle.py",
-      "status": "pending_boss_review",
+      "status": "rejected",
       "occurrences14d": 2,
       "evidence": [
         "[2026-12-10] NEAR 停損 @ $2.676 後回彈至 $2.808（+4.93%），列入停損寬度觀察。",
@@ -1698,7 +1700,9 @@
       ],
       "suggestedObservation": "停損後迅速強彈回收，檢視該幣種停損幅度是否低於加密日內常見插針波動（建議防爆寬停損 8%~12% 或置於支撐外）。",
       "createdAt": "2026-12-07",
-      "lastSeenAt": "2026-12-22"
+      "lastSeenAt": "2026-12-22",
+      "resolvedAt": "2026-12-23",
+      "bossDecision": "大 Boss 批准 AI 建議：正式駁回原 NEAR 放寬停損提案（NEAR 後續續跌 -19.02% 驗證原停損正確）；黃金避險(PAXG)與高波動山寨幣停損分級改列長期觀察。"
     }
   ]
 }

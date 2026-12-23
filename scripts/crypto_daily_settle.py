@@ -125,7 +125,14 @@ def settle():
             pos["change24hPct"] = m["change24hPct"] if m else pos.get("change24hPct", 0.0)
             remaining_positions.append(pos)
 
-    # 2. Check Conditional Pending Orders (respecting 4h stop-loss cooldown)
+    # 2. Check Conditional Pending Orders (respecting 4h stop-loss cooldown & Boss-approved 2026-12-23 CRO entry filters)
+    fng_val_now = (market.get("fearGreed") or {}).get("value")
+    stable_30d_now = (market.get("stablecoins") or {}).get("change30dPct")
+    defensive_regime = (
+        (fng_val_now is not None and float(fng_val_now) <= 10.0)
+        or (stable_30d_now is not None and float(stable_30d_now) < 0.0)
+    )
+
     remaining_orders = []
     for order in pf.get("pendingOrders", []):
         sym = order["symbol"]
@@ -135,13 +142,32 @@ def settle():
             continue
 
         cur_usd = float(m["priceUsd"])
+        ma20 = float(m.get("ma20") or 0.0)
+        vol_ratio = float(m.get("volRatio20d") or 0.0)
+        funding_apr = float(m.get("fundingAprPct") or 0.0)
         trig = float(order["triggerPriceUsd"])
         otype = order.get("orderType", "LIMIT_BUY")
         alloc_twd = float(order["allocationTwd"])
 
         in_cooldown = (otype == "LIMIT_BUY" and sym in cooldowns)
         hit = (otype == "LIMIT_BUY" and cur_usd <= trig) or (otype == "BREAKOUT_BUY" and cur_usd >= trig)
-        if hit and not in_cooldown and cash_twd >= alloc_twd:
+
+        cro_block_reason = ""
+        if hit:
+            if otype == "LIMIT_BUY" and defensive_regime and ma20 > 0 and cur_usd < ma20:
+                cro_block_reason = f"恐慌/穩定幣失血期禁未站穩20MA(${ma20:,.4g})左側開新倉"
+            elif otype == "BREAKOUT_BUY":
+                reasons = []
+                if ma20 > 0 and cur_usd < ma20:
+                    reasons.append(f"未站穩20MA(${ma20:,.4g})")
+                if vol_ratio < 0.85:
+                    reasons.append(f"縮量volRatio={vol_ratio:.2f}x<0.85x")
+                if funding_apr >= 10.0:
+                    reasons.append(f"資費擁擠{funding_apr:+.1f}%APR>=+10%")
+                if reasons:
+                    cro_block_reason = "CRO突破濾網擋單：" + "、".join(reasons)
+
+        if hit and not in_cooldown and not cro_block_reason and cash_twd >= alloc_twd:
             fee_twd = round(alloc_twd * SPOT_FEE_RATE)
             net_invest_twd = alloc_twd - fee_twd
             qty = round(net_invest_twd / (cur_usd * fx), 6)
@@ -194,6 +220,11 @@ def settle():
         else:
             order["currentPriceUsd"] = cur_usd
             order["distancePct"] = round((trig - cur_usd) / cur_usd * 100, 2)
+            if cro_block_reason:
+                order["lastBlockedReason"] = cro_block_reason
+                events.append(f"🛡️【{sym} 觸價遭濾網攔截】現價 ${cur_usd:,.4g}｜{cro_block_reason}")
+            else:
+                order.pop("lastBlockedReason", None)
             remaining_orders.append(order)
 
     pf["positions"] = remaining_positions
