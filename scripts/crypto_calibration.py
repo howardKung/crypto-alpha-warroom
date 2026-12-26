@@ -66,6 +66,16 @@ RULE_META = {
         "targetFile": "crypto_portfolio.json / crypto_daily_settle.py",
         "suggestedObservation": "F&G <= 15 時防爆現金跌破 35% 紅線，檢查條件單是否過多同時成交。",
     },
+    "CRYPTO_WINRATE_DROUGHT": {
+        "name": "已平倉勝率乾旱／連續停損警戒",
+        "targetFile": "scripts/crypto_daily_settle.py / crypto_portfolio.json",
+        "suggestedObservation": "累計已平倉 >= 3 筆且勝率 < 30%（或近 3 筆全敗），禁止評為 GREEN，應檢視熊市濾網、量能門檻與入場時機。",
+    },
+    "CRYPTO_SLIPPAGE_RR_BREACH": {
+        "name": "新開倉實際成交價滑價跌破 R/R >= 2.2 紅線",
+        "targetFile": "scripts/crypto_daily_settle.py / crypto_portfolio.json",
+        "suggestedObservation": "實際成交價重算 R/R < 2.2，確認成交前即時 R/R 紅線擋單是否正常攔截。",
+    },
 }
 
 
@@ -286,11 +296,32 @@ def evaluate_calibration(now_tw: datetime, pf: dict, mk: dict, cal_log: dict) ->
                     "detail": f"待命單 {sym} 觸發價 {fmt_usd(trig)} 偏離最新 MA20({fmt_usd(ma20)}) 達 {drift_pct:+.1f}%，建議下次重審校準。",
                 })
 
-    # 3. Cash redline & BTC Alpha benchmark audit
+    # 3. Cash redline, absolute/deployed return audit (no relative-alpha fig leaf), Winrate Drought & Slippage R/R Breach
     summary = pf.get("summary") or {}
     fng_val = int((mk.get("fearGreed") or {}).get("value") or 50)
     cash_pct = float(summary.get("cashRatioPct") or 0.0)
     alpha_btc = float(summary.get("alphaVsBtcPct") or 0.0)
+    total_ret_twd = float(summary.get("totalReturnTwd") or 0.0)
+    total_ret_pct = float(summary.get("totalReturnPct") or 0.0)
+
+    # Deployed capital ROIC (total return divided by deployed position cost basis)
+    open_cost_twd = sum(float(p.get("costBasisTwd") or 0.0) for p in pf.get("positions", []))
+    deployed_base_twd = open_cost_twd if open_cost_twd > 0 else float(summary.get("marketValueTwd") or 0.0)
+    roic_deployed_pct = round(total_ret_twd / deployed_base_twd * 100.0, 2) if deployed_base_twd > 0 else 0.0
+
+    # Active crypto vs PAXG hedge PnL split (prefer summary fields, fallback to live calculation)
+    hedge_syms = {"PAXG"}
+    if "activeCryptoPnlTwd" in summary and "hedgePnlTwd" in summary:
+        active_crypto_pnl_twd = round(float(summary.get("activeCryptoPnlTwd") or 0.0))
+        hedge_pnl_twd = round(float(summary.get("hedgePnlTwd") or 0.0))
+    else:
+        h_real = sum(float(t.get("realizedPnlTwd") or 0.0) for t in pf.get("trades", []) if t.get("symbol") in hedge_syms)
+        h_unr = sum(float(p.get("unrealizedPnlTwd") or 0.0) for p in pf.get("positions", []) if p.get("symbol") in hedge_syms)
+        hedge_pnl_twd = round(h_real + h_unr)
+        a_real = sum(float(t.get("realizedPnlTwd") or 0.0) for t in pf.get("trades", []) if t.get("symbol") not in hedge_syms)
+        a_unr = sum(float(p.get("unrealizedPnlTwd") or 0.0) for p in pf.get("positions", []) if p.get("symbol") not in hedge_syms)
+        active_crypto_pnl_twd = round(a_real + a_unr)
+
     if fng_val <= 15 and cash_pct < 35.0:
         findings.append({
             "severity": "RED",
@@ -298,11 +329,74 @@ def evaluate_calibration(now_tw: datetime, pf: dict, mk: dict, cal_log: dict) ->
             "symbol": "CASH_REDLINE",
             "detail": f"極端恐慌 F&G={fng_val} 下防爆現金降至 {cash_pct:.1f}%（低於 35% 警戒紅線）。",
         })
-    elif alpha_btc >= 2.0:
+    elif alpha_btc >= 2.0 and (total_ret_pct >= 0.0 or active_crypto_pnl_twd >= 0.0):
         good_calls.append({
             "symbol": "PORTFOLIO_ALPHA",
-            "detail": f"✅ 防爆風控有效：三部累計跑贏 BTC 基準 {alpha_btc:+.2f}%（現保底現金 {cash_pct:.1f}% · F&G={fng_val}）。",
+            "detail": (
+                f"✅ 防爆風控與主動部位達標：總報酬 {total_ret_pct:+.2f}%｜已動用資金 ROIC {roic_deployed_pct:+.2f}%｜"
+                f"主動加密損益 NT${active_crypto_pnl_twd:+,}｜跑贏 BTC {alpha_btc:+.2f}%（保底現金 {cash_pct:.1f}% · F&G={fng_val}）。"
+            ),
         })
+
+    # 3b. Hard Audit: CRYPTO_WINRATE_DROUGHT (>=3 closed trades & winrate <30%, or last 3 all losses -> forbid GREEN)
+    closed_actions = {"STOP_LOSS", "TAKE_PROFIT", "PARTIAL_TAKE_PROFIT_50PCT", "SELL"}
+    closed_trades = [t for t in pf.get("trades", []) if str(t.get("action") or "") in closed_actions]
+    if closed_trades:
+        total_closed = len(closed_trades)
+        closed_wins = sum(1 for t in closed_trades if float(t.get("realizedPnlTwd") or 0.0) >= 0.0)
+    else:
+        closed_wins = int(summary.get("winCount") or 0)
+        total_closed = closed_wins + int(summary.get("lossCount") or 0)
+    win_rate_pct = round(closed_wins / total_closed * 100.0, 1) if total_closed > 0 else 0.0
+    last3_all_loss = (
+        len(closed_trades) >= 3
+        and all(float(t.get("realizedPnlTwd") or 0.0) < 0.0 for t in closed_trades[:3])
+    )
+    if (total_closed >= 3 and win_rate_pct < 30.0) or last3_all_loss:
+        wr_sev = "RED" if (last3_all_loss or (total_closed >= 3 and closed_wins == 0)) else "YELLOW"
+        findings.append({
+            "severity": wr_sev,
+            "ruleCode": "CRYPTO_WINRATE_DROUGHT",
+            "symbol": "PORTFOLIO_WINRATE",
+            "detail": (
+                f"已平倉勝率乾旱：{closed_wins}勝/{total_closed}筆（勝率 {win_rate_pct:.1f}% < 30%"
+                f"{'，且近3筆全敗' if last3_all_loss else ''}），強制禁止評為 GREEN。"
+            ),
+        })
+
+    # 3c. Hard Audit: CRYPTO_SLIPPAGE_RR_BREACH (actual entry price R/R < 2.2 -> RED)
+    for sym, pos in pos_map.items():
+        ent_px = float(pos.get("entryPriceUsd") or 0.0)
+        tgt_px = float(pos.get("targetPriceUsd") or 0.0)
+        trailing_stage = int(pos.get("trailingStage") or 0)
+        # Use initialStopLossUsd if trailing stop has moved up; skip if trailingStage >= 1 and no initialStopLossUsd recorded
+        if "initialStopLossUsd" in pos:
+            sl_px = float(pos.get("initialStopLossUsd") or 0.0)
+        elif trailing_stage >= 1:
+            continue
+        else:
+            sl_px = float(pos.get("stopLossUsd") or 0.0)
+        if ent_px <= 0 or tgt_px <= 0 or sl_px <= 0:
+            continue
+        if sl_px >= ent_px or tgt_px <= ent_px:
+            findings.append({
+                "severity": "RED",
+                "ruleCode": "CRYPTO_SLIPPAGE_RR_BREACH",
+                "symbol": sym,
+                "detail": f"持倉 {sym} 實際成交價 {fmt_usd(ent_px)} 與停損({fmt_usd(sl_px)})/目標({fmt_usd(tgt_px)})結構異常，違反 R/R >= 2.2 紅線。",
+            })
+        else:
+            actual_rr = round((tgt_px - ent_px) / max(1e-9, ent_px - sl_px), 2)
+            if actual_rr < 2.2:
+                findings.append({
+                    "severity": "RED",
+                    "ruleCode": "CRYPTO_SLIPPAGE_RR_BREACH",
+                    "symbol": sym,
+                    "detail": (
+                        f"持倉 {sym}（{pos.get('entryDate')} 進場 @ {fmt_usd(ent_px)}）實際成交重算 R/R={actual_rr:.2f} < 2.2 紅線"
+                        f"（停損 {fmt_usd(sl_px)} / 目標 {fmt_usd(tgt_px)}）。"
+                    ),
+                })
 
     # 4. Prior snapshot extreme negative funding follow-up
     prev_snaps = [s for s in cal_log.get("snapshots", []) if s.get("date") != today_str]
@@ -345,6 +439,10 @@ def evaluate_calibration(now_tw: datetime, pf: dict, mk: dict, cal_log: dict) ->
         "grade": grade,
         "baselineInitialized": baseline_initialized,
         "navTwd": int(summary.get("navTwd") or 1000000),
+        "totalReturnPct": total_ret_pct,
+        "roicDeployedPct": roic_deployed_pct,
+        "activeCryptoPnlTwd": active_crypto_pnl_twd,
+        "hedgePnlTwd": hedge_pnl_twd,
         "alphaVsBtcPct": alpha_btc,
         "fearGreed": fng_val,
         "findingCount": len(findings),
@@ -459,11 +557,16 @@ def write_markdown_report(today_str: str, entry: dict, cal_log: dict) -> Path:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = REPORTS_DIR / f"crypto-postmortem-{today_str}.md"
     grade_zh = {"GREEN": "🟢 策略在線正常", "YELLOW": "🟡 輕微誤差記帳觀察", "RED": "🔴 顯著偏離警報"}.get(entry["grade"], entry["grade"])
+    tot_ret = float(entry.get("totalReturnPct") or 0.0)
+    roic_dep = float(entry.get("roicDeployedPct") or 0.0)
+    act_pnl = int(entry.get("activeCryptoPnlTwd") or 0)
+    hdg_pnl = int(entry.get("hedgePnlTwd") or 0)
     lines = [
         f"# 🧭 第三事業部（24/7 加密）策略復盤校準日報（{today_str}）",
         f"- **校準時間**：`{entry['timestamp']}`（$0 零成本・0 AI 額度量化驗算）",
         f"- **綜合評等**：**{grade_zh}** ｜ `F&G={entry['fearGreed']}`",
-        f"- **模擬倉快照**：`NAV NT${entry['navTwd']:,}` ｜ `Alpha vs BTC: {entry['alphaVsBtcPct']:+.2f}%`",
+        f"- **模擬倉快照**：`NAV NT${entry['navTwd']:,}` ｜ `總報酬(對比現金): {tot_ret:+.2f}%` ｜ `已動用資金 ROIC: {roic_dep:+.2f}%` ｜ `Alpha vs BTC: {entry['alphaVsBtcPct']:+.2f}%`",
+        f"- **避險/風險分帳**：`純加密主動損益 NT${act_pnl:+,}` ｜ `PAXG 黃金避險損益 NT${hdg_pnl:+,}`",
         f"- **近 14 日滾動統計**：累計 `{cal_log['rolling14d']['runs']}` 次校準（🟢 {cal_log['rolling14d']['greenCount']} / 🟡 {cal_log['rolling14d']['yellowCount']} / 🔴 {cal_log['rolling14d']['redCount']}）",
         "",
         "## 一、規則誤差與風險觀察（先記帳，未擅自改規則）",
@@ -500,6 +603,10 @@ def format_discord_embed(mode: str, entry: dict, escalated: list[dict], cal_log:
     grade = entry["grade"]
     color_map = {"GREEN": 0x10B981, "YELLOW": 0xF59E0B, "RED": 0xEF4444}
     roll = cal_log["rolling14d"]
+    tot_ret = float(entry.get("totalReturnPct") or 0.0)
+    roic_dep = float(entry.get("roicDeployedPct") or 0.0)
+    act_pnl = int(entry.get("activeCryptoPnlTwd") or 0)
+    hdg_pnl = int(entry.get("hedgePnlTwd") or 0)
 
     if mode == "weekly":
         title = f"🧭【週復盤成績單｜三部加密貨幣 7 日策略校準】{entry['date']}"
@@ -511,7 +618,8 @@ def format_discord_embed(mode: str, entry: dict, escalated: list[dict], cal_log:
         ]
         lines = [
             f"📅 **近 7 日共校準 `{len(week_entries)}` 次** ｜ 🟢 正常 `{sum(1 for e in week_entries if e['grade']=='GREEN')}` ・ 🟡 記帳 `{sum(1 for e in week_entries if e['grade']=='YELLOW')}` ・ 🔴 警報 `{sum(1 for e in week_entries if e['grade']=='RED')}`",
-            f"🪙 **最新加密淨值**：`NT${entry['navTwd']:,}`（`Alpha vs BTC: {entry['alphaVsBtcPct']:+.2f}%` ｜ `F&G={entry['fearGreed']}`）",
+            f"🪙 **最新加密淨值**：`NT${entry['navTwd']:,}`（`總報酬 {tot_ret:+.2f}%` ｜ `ROIC {roic_dep:+.2f}%` ｜ `Alpha vs BTC: {entry['alphaVsBtcPct']:+.2f}%` ｜ `F&G={entry['fearGreed']}`）",
+            f"⚖️ **分帳損益**：純加密主動 `NT${act_pnl:+,}` ｜ PAXG 避險 `NT${hdg_pnl:+,}`",
             "",
             "**📌 今日事後驗證摘要：**",
         ]
@@ -520,7 +628,8 @@ def format_discord_embed(mode: str, entry: dict, escalated: list[dict], cal_log:
         title = f"🧭【三部加密每日復盤校準】{entry['date']} · {grade_tag}"
         color = color_map.get(grade, 0x14B8A6)
         lines = [
-            f"🪙 **三部基準**：`NT${entry['navTwd']:,}`（`Alpha vs BTC: {entry['alphaVsBtcPct']:+.2f}%` ｜ `F&G={entry['fearGreed']}`）｜ 14日統計 🟢{roll['greenCount']} 🟡{roll['yellowCount']} 🔴{roll['redCount']}",
+            f"🪙 **三部基準**：`NT${entry['navTwd']:,}`（`總報酬 {tot_ret:+.2f}%` ｜ `ROIC {roic_dep:+.2f}%` ｜ `Alpha vs BTC: {entry['alphaVsBtcPct']:+.2f}%` ｜ `F&G={entry['fearGreed']}`）｜ 14日統計 🟢{roll['greenCount']} 🟡{roll['yellowCount']} 🔴{roll['redCount']}",
+            f"⚖️ **分帳損益**：純加密主動 `NT${act_pnl:+,}` ｜ PAXG 避險 `NT${hdg_pnl:+,}`",
         ]
         if entry.get("baselineInitialized"):
             lines.append("🆕 **初任建檔**：已建立近 7 日成交停損回測基準與負資費追蹤快照。")
