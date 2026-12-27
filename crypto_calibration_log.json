@@ -2,106 +2,21 @@
   "division": "div3",
   "roleName": "🧭 策略復盤校準官",
   "policy": "只客觀記帳與提出規則誤差觀察提案，絕不自動修改交易參數、槓桿鐵律或下單。",
-  "updatedAt": "2026-12-26 08:05:11 TWT",
-  "latestDate": "2026-12-26",
-  "latestGrade": "GREEN",
+  "updatedAt": "2026-12-27 09:05:13 TWT",
+  "latestDate": "2026-12-27",
+  "latestGrade": "RED",
   "rolling14d": {
     "runs": 14,
-    "greenCount": 13,
+    "greenCount": 12,
     "yellowCount": 1,
-    "redCount": 0,
+    "redCount": 1,
     "ruleCounts": {
+      "CRYPTO_WINRATE_DROUGHT": 1,
+      "CRYPTO_SLIPPAGE_RR_BREACH": 1,
       "CRYPTO_BAD_ENTRY": 1
     }
   },
   "snapshots": [
-    {
-      "date": "2026-12-13",
-      "navTwd": 966846,
-      "alphaVsBtcPct": 13.31,
-      "fearGreed": 7,
-      "assets": {
-        "BTC": {
-          "priceUsd": 47719.62,
-          "ma20": 53034.9245,
-          "fundingAprPct": -6.3,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "ETH": {
-          "priceUsd": 1463.76,
-          "ma20": 1549.946,
-          "fundingAprPct": -3.1,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "SOL": {
-          "priceUsd": 57.29,
-          "ma20": 64.7755,
-          "fundingAprPct": 3.9,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "BNB": {
-          "priceUsd": 451.33,
-          "ma20": 498.712,
-          "fundingAprPct": 3.2,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "LINK": {
-          "priceUsd": 7.171,
-          "ma20": 8.1837,
-          "fundingAprPct": 9.2,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "SUI": {
-          "priceUsd": 0.5813,
-          "ma20": 0.6206,
-          "fundingAprPct": 4.1,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "AAVE": {
-          "priceUsd": 89.92,
-          "ma20": 90.316,
-          "fundingAprPct": -7.4,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "AVAX": {
-          "priceUsd": 5.745,
-          "ma20": 6.0611,
-          "fundingAprPct": -6.5,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "TAO": {
-          "priceUsd": 148.7,
-          "ma20": 165.37,
-          "fundingAprPct": -8.8,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "NEAR": {
-          "priceUsd": 2.504,
-          "ma20": 2.9184,
-          "fundingAprPct": 5.5,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "XRP": {
-          "priceUsd": 0.7806,
-          "ma20": 0.8526,
-          "fundingAprPct": 0.7,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "DOGE": {
-          "priceUsd": 0.04782,
-          "ma20": 0.0524,
-          "fundingAprPct": 0.3,
-          "trend": "空頭壓制 (三線之下)"
-        },
-        "PAXG": {
-          "priceUsd": 3707.32,
-          "ma20": 3679.0025,
-          "fundingAprPct": 0.0,
-          "trend": "短線反彈 (站上20MA)"
-        }
-      },
-      "negFundingWatch": []
-    },
     {
       "date": "2026-12-14",
       "navTwd": 967563,
@@ -1244,9 +1159,126 @@
         }
       },
       "negFundingWatch": []
+    },
+    {
+      "date": "2026-12-27",
+      "navTwd": 964888,
+      "alphaVsBtcPct": 10.6,
+      "fearGreed": 16,
+      "assets": {
+        "BTC": {
+          "priceUsd": 49254.26,
+          "ma20": 47146.4575,
+          "fundingAprPct": 3.4,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "ETH": {
+          "priceUsd": 1577.69,
+          "ma20": 1490.989,
+          "fundingAprPct": -1.8,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "SOL": {
+          "priceUsd": 59.75,
+          "ma20": 58.5295,
+          "fundingAprPct": -5.5,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "BNB": {
+          "priceUsd": 466.5,
+          "ma20": 449.641,
+          "fundingAprPct": 2.5,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "LINK": {
+          "priceUsd": 7.784,
+          "ma20": 7.5103,
+          "fundingAprPct": -0.6,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "SUI": {
+          "priceUsd": 0.5646,
+          "ma20": 0.5736,
+          "fundingAprPct": 2.9,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "AAVE": {
+          "priceUsd": 94.4,
+          "ma20": 91.6795,
+          "fundingAprPct": -7.3,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "AVAX": {
+          "priceUsd": 5.725,
+          "ma20": 5.7928,
+          "fundingAprPct": -6.7,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "TAO": {
+          "priceUsd": 184.6,
+          "ma20": 160.79,
+          "fundingAprPct": 11.0,
+          "trend": "中短線轉強 (站上20/50MA)"
+        },
+        "NEAR": {
+          "priceUsd": 2.228,
+          "ma20": 2.3883,
+          "fundingAprPct": -3.8,
+          "trend": "空頭壓制 (三線之下)"
+        },
+        "XRP": {
+          "priceUsd": 0.8005,
+          "ma20": 0.7797,
+          "fundingAprPct": 7.3,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "DOGE": {
+          "priceUsd": 0.04863,
+          "ma20": 0.0481,
+          "fundingAprPct": -2.4,
+          "trend": "短線反彈 (站上20MA)"
+        },
+        "PAXG": {
+          "priceUsd": 3616.49,
+          "ma20": 3656.696,
+          "fundingAprPct": 0.0,
+          "trend": "空頭壓制 (三線之下)"
+        }
+      },
+      "negFundingWatch": []
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27 09:05:13 TWT",
+      "grade": "RED",
+      "baselineInitialized": false,
+      "navTwd": 964888,
+      "totalReturnPct": -3.51,
+      "roicDeployedPct": -9.75,
+      "activeCryptoPnlTwd": -32757,
+      "hedgePnlTwd": -2355,
+      "alphaVsBtcPct": 10.6,
+      "fearGreed": 16,
+      "findingCount": 2,
+      "goodCallCount": 0,
+      "findings": [
+        {
+          "severity": "RED",
+          "ruleCode": "CRYPTO_WINRATE_DROUGHT",
+          "symbol": "PORTFOLIO_WINRATE",
+          "detail": "已平倉勝率乾旱：0勝/3筆（勝率 0.0% < 30%，且近3筆全敗），強制禁止評為 GREEN。"
+        },
+        {
+          "severity": "RED",
+          "ruleCode": "CRYPTO_SLIPPAGE_RR_BREACH",
+          "symbol": "LINK",
+          "detail": "持倉 LINK（2026-12-19 進場 @ $8.052）實際成交重算 R/R=1.92 < 2.2 紅線（停損 $7.34 / 目標 $9.42）。"
+        }
+      ],
+      "goodCalls": []
+    },
     {
       "date": "2026-12-26",
       "timestamp": "2026-12-26 08:05:11 TWT",
@@ -1711,6 +1743,34 @@
     }
   ],
   "ruleProposals": [
+    {
+      "id": "PROP-DIV3-CRYPTO_SLIPPAGE_RR_BREACH-20261227",
+      "ruleCode": "CRYPTO_SLIPPAGE_RR_BREACH",
+      "ruleName": "新開倉實際成交價滑價跌破 R/R >= 2.2 紅線",
+      "targetFile": "scripts/crypto_daily_settle.py / crypto_portfolio.json",
+      "status": "pending_boss_review",
+      "occurrences14d": 1,
+      "evidence": [
+        "[2026-12-27] 持倉 LINK（2026-12-19 進場 @ $8.052）實際成交重算 R/R=1.92 < 2.2 紅線（停損 $7.34 / 目標 $9.42）。"
+      ],
+      "suggestedObservation": "實際成交價重算 R/R < 2.2，確認成交前即時 R/R 紅線擋單是否正常攔截。",
+      "createdAt": "2026-12-27",
+      "lastSeenAt": "2026-12-27"
+    },
+    {
+      "id": "PROP-DIV3-CRYPTO_WINRATE_DROUGHT-20261227",
+      "ruleCode": "CRYPTO_WINRATE_DROUGHT",
+      "ruleName": "已平倉勝率乾旱／連續停損警戒",
+      "targetFile": "scripts/crypto_daily_settle.py / crypto_portfolio.json",
+      "status": "pending_boss_review",
+      "occurrences14d": 1,
+      "evidence": [
+        "[2026-12-27] 已平倉勝率乾旱：0勝/3筆（勝率 0.0% < 30%，且近3筆全敗），強制禁止評為 GREEN。"
+      ],
+      "suggestedObservation": "累計已平倉 >= 3 筆且勝率 < 30%（或近 3 筆全敗），禁止評為 GREEN，應檢視熊市濾網、量能門檻與入場時機。",
+      "createdAt": "2026-12-27",
+      "lastSeenAt": "2026-12-27"
+    },
     {
       "id": "PROP-DIV3-CRYPTO_BAD_ENTRY-20261209",
       "ruleCode": "CRYPTO_BAD_ENTRY",
