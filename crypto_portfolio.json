@@ -3,7 +3,7 @@
   "inceptionDate": "2026-12-03",
   "currency": "TWD",
   "initialCapitalTwd": 1000000,
-  "lastUpdated": "2027-01-02 17:40:08 (台灣時間)",
+  "lastUpdated": "2027-01-02 18:00:09 (台灣時間)",
   "fxUsdTwd": 33.114,
   "croVerdict": "【2027-01-02 加密大盤急殺清算(-8.1%)深度風控重審：100% 防爆現金＋週熔斷最後 11h 鎖倉至 1/03 03:40】① 總經鏈上與新聞：F&G 驟降至 12(Extreme Fear, 7日均14.4)，穩定幣 30d 續失血 -0.67%($278.37B, 7d -0.19%)，總市值單日急殺 -8.1%($1,723.34B, BTC.D 升至 54.79%)；Cointelegraph 報美國 BTC 現貨 ETF 寫首度年度淨流出 $7.3B、挖礦難度首度年度下滑。② 反 FOMO 與籌碼去槓桿：全場 0 檔乖離 20MA>15%(最高 NEAR +4.46% 但 RS30 -19.29% 且為唯一資費仍擁擠 +11.0% 標的，嚴防補跌)；13/13 檔全壓 200MA 下，12/13 壓於三線之下，0 檔站 50MA；4 檔放量(AVAX 1.84x/NEAR 1.65x/LINK 1.55x/SUI 1.48x)全數帶量下殺清算；8/12 檔資費暴力翻負(TAO -34.9%/AAVE -19.9%/AVAX -17.1%/BNB -16.0%/SUI -11.5%/SOL -4.6%/XRP -2.0%/ETH -0.2%)。③ 倉位決議(NAV NT$955,611/-4.44%｜100% 防爆現金｜Alpha vs BTC 擴大至 +13.48%｜主動加密 -NT$36,560 / 黃金避險 -NT$7,829)：歷史停損全面驗證避險價值(ETH -0.42%/LINK -3.70%/NEAR -9.49%/BTC -4.57%~-9.54%)，週熔斷鎖倉至 2027-01-03 03:40 TWT 嚴禁新開倉。④ 校準與待命單：校準官維持 YELLOW(14日 🟢6/🟡4/🔴4, Pending 3案)，今日急殺直接反證不可盲目放寬停損，未擅改任何鐵律；待命單 BNB($498.0, 資費翻負 -16.0%/量比1.08x)與 SOL($63.4, 資費翻負 -4.6%/量比1.04x)均 R/R=2.25 維持原位不移。",
   "benchmarks": {
@@ -19,9 +19,9 @@
     "totalReturnPct": -4.44,
     "activeCryptoPnlTwd": -36560,
     "hedgePnlTwd": -7829,
-    "btcBenchNavTwd": 823013,
-    "btcBenchReturnPct": -17.7,
-    "alphaVsBtcPct": 13.26,
+    "btcBenchNavTwd": 821496,
+    "btcBenchReturnPct": -17.85,
+    "alphaVsBtcPct": 13.41,
     "realizedPnlTwd": -44389,
     "unrealizedPnlTwd": 0,
     "totalFeesPaidTwd": 1437,
@@ -29,7 +29,7 @@
     "cashRatioPct": 100.0,
     "winCount": 2,
     "lossCount": 5,
-    "marketRegime": "Fear & Greed 12 (Extreme Fear) × BTC $47,007 (BTC.D 54.79%) · 防禦分批建倉期"
+    "marketRegime": "Fear & Greed 12 (Extreme Fear) × BTC $46,921 (BTC.D 54.8%) · 防禦分批建倉期"
   },
   "positions": [],
   "pendingOrders": [
@@ -40,8 +40,8 @@
       "sector": "交易所生態",
       "orderType": "BREAKOUT_BUY",
       "triggerPriceUsd": 498.0,
-      "currentPriceUsd": 447.5,
-      "distancePct": 11.28,
+      "currentPriceUsd": 446.8,
+      "distancePct": 11.46,
       "allocationTwd": 60000,
       "targetPriceUsd": 588.0,
       "stopLossUsd": 458.0,
@@ -54,8 +54,8 @@
       "sector": "高效能公鏈",
       "orderType": "BREAKOUT_BUY",
       "triggerPriceUsd": 63.4,
-      "currentPriceUsd": 57.54,
-      "distancePct": 10.18,
+      "currentPriceUsd": 57.41,
+      "distancePct": 10.43,
       "allocationTwd": 60000,
       "targetPriceUsd": 74.9,
       "stopLossUsd": 58.3,
@@ -521,10 +521,10 @@
       "date": "2027-01-02",
       "navTwd": 955611,
       "returnPct": -4.44,
-      "btcBenchNavTwd": 823013,
-      "btcBenchReturnPct": -17.7,
+      "btcBenchNavTwd": 821496,
+      "btcBenchReturnPct": -17.85,
       "fearGreed": 12,
-      "btcPriceUsd": 47007.35
+      "btcPriceUsd": 46920.75
     }
   ],
   "stopLossCooldowns": {
